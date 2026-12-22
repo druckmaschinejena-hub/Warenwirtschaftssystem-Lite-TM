@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="de"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'sha256-IoYmzCwp65jGILGphXSuOP66TqoEMchWPEksKlKK0AE=' 'sha256-hYBCa1TzgLid9Qp8k5SE4/c4IWjIKh66uuWYhkkMBD4=' 'sha256-AXvj72Z88y99rQ5kdwgUWTmX846I8WPm0aMLXz3bLJs=' 'sha256-8ZHLR7lJMKv2NYVpwRDfS/FG+O2HoCCf8IVo2JBT9cE=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js; style-src 'unsafe-inline'; img-src data:; connect-src https://wugavdyaglxkoluxxnkr.supabase.co wss://wugavdyaglxkoluxxnkr.supabase.co">
+<meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warenwirtschaft</title>
+<style>
+:root{--bg:#f4f6fa;--c:#fff;--t:#1c2430;--m:#667085;--b:#d8dee8;--p:#1f3a5f;--r:#fde4e4;--a:#fff1cf;--g:#e2f5e6;--rt:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#12171f;--c:#1a212c;--t:#e8edf5;--m:#9aa6b8;--b:#2d3747;--p:#5b8bd0;--r:#4a2222;--a:#4a3f1c;--g:#1f3b27;--rt:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:var(--t)}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--p);color:#fff;gap:8px;flex-wrap:wrap}
+header button{background:#ffffff26;color:#fff;border:0}
+nav{display:flex;gap:4px;padding:8px 12px;overflow-x:auto;background:var(--c);border-bottom:1px solid var(--b)}
+nav button{white-space:nowrap;background:none;border:0;padding:8px 12px;border-radius:8px;color:var(--t)}nav .on{background:var(--p);color:#fff}
+main{padding:14px;max-width:1200px;margin:auto}h2{margin:.2em 0 .6em}h3{margin:.2em 0}
+button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--b);background:var(--c);color:var(--t);cursor:pointer}
+button.p{background:var(--p);color:#fff;border-color:var(--p)}button.d{color:var(--rt)}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{font:inherit;padding:8px;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t);max-width:100%}
+label{display:block;margin:8px 0;font-size:13px;color:var(--m)}label input,label select{display:block;width:100%;margin-top:3px}
+table{border-collapse:collapse;width:100%;background:var(--c);margin-bottom:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--b);text-align:left}
+th{font-size:12px;color:var(--m);text-transform:uppercase}.tw{overflow-x:auto}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}.tabs button{border-radius:999px}.tabs .on{background:var(--p);color:#fff;border-color:var(--p)}.fe{color:var(--rt);font-size:13px;margin:2px 0 6px;display:none}.act{white-space:nowrap}.act button{padding:5px 9px}.inl{display:inline-flex;align-items:center;gap:4px;margin:0}.sm{width:84px}.late{border-color:var(--rt)}
+.add{color:var(--m)}.add:hover{background:var(--g);color:var(--t)}.c{cursor:pointer;font-weight:600}.r{background:var(--r)}.a{background:var(--a)}.g{background:var(--g)}
+.bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.bar input{flex:1;min-width:150px}
+.box{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:12px;margin-bottom:14px}
+.warn{border-color:#e0a100}.m{color:var(--m)}.bad{color:var(--rt)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.board section{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:10px}
+.card{border:1px solid var(--b);border-radius:8px;padding:8px;margin-top:8px}.btns{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.sz{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}.sz label{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:120px}
+.login{max-width:340px;margin:12vh auto;padding:20px}.login input,.login button{display:block;width:100%;margin:8px 0}
+.ov{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:12px;z-index:9}
+.dlg{background:var(--c);border-radius:12px;padding:16px;width:100%;max-width:400px;max-height:90vh;overflow:auto}.dlg button{margin:6px 6px 0 0}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1c2430;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:99;max-width:90vw}
+#toast.show{display:block}#toast.bad{background:#b42318}
+</style></head><body>
+<div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" integrity="sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz" crossorigin="anonymous"></script>
+<script>
+const sb=supabase.createClient("https://wugavdyaglxkoluxxnkr.supabase.co","sb_publishable_zMyKaMwXkOEcHtyvY9gEbA_OuqG4CMf",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const SIZES=["152","164","S","M","L","XL","XXL"],CATS=["Textil","Flockfolie","Flexfolie","DTF-Motiv","Sonstiges"];
+const ST=[["neu","Neu"],["prod","In Produktion"],["fertig","Fertig"],["geliefert","Geliefert"]];
+const TABS=[["lager","Lager"],["wein","Wareneingang"],["jobs","Aufträge"],["prod","Produkte"],["log","Journal"],["arch","Archiv"],["save","Speichern"]];
+const S={tab:"lager",user:null,pur:[],po:{cat:"",name:"",var:"",qty:"",sup:"",lines:[]},jf:{kind:"",cat:"",q:"",from:"",to:""},at:"jobs",jq:"",pq:"",wq:"",cfg:{roll_width_cm:30,waste_pct:5},me:null,items:[],prods:[],parts:[],jobs:[],mov:[],profs:{},q:"",cat:"",
+ o:{pid:"",kunde:"",termin:"",qty:"1",sz:{}},w:{item:"",qty:"",note:"",lines:[]},pf:{id:null,name:"",parts:[{item:"",qty:"1"}]}};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n).toLocaleString("de-DE",{maximumFractionDigits:3});
+const lab=i=>i?i.name+(i.variant?" "+i.variant:""):"(gelöscht)";
+const num=v=>{v=String(v).trim().replace(",",".");return /^-?\d+(\.\d{1,3})?$/.test(v)?Number(v):NaN};
+const n0=v=>{v=String(v==null?"":v).trim();return /^\d+$/.test(v)&&+v>0?+v:0};
+const I=id=>S.items.find(i=>i.id===id),isAdmin=()=>!!S.me&&S.me.role==="admin";
+const txM=n=>S.items.filter(i=>i.cat==="Textil"&&i.name===n&&i.active&&SIZES.includes(i.variant)).sort((a,b)=>SIZES.indexOf(a.variant)-SIZES.indexOf(b.variant));
+const stc=i=>Number(i.stock)<=0?"r":Number(i.stock)<=Number(i.min_stock)?"a":"g";
+const isFoil=i=>!!i&&(i.cat==="Flexfolie"||i.cat==="Flockfolie");
+const foilM=(h,w,n)=>Math.round(n*h*w*(100+S.cfg.waste_pct)/(S.cfg.roll_width_cm*10000)*1000)/1000;
+const dfmt=d=>d?d.split("-").reverse().join("."):"";
+function toast(m,bad){const t=$("#toast");t.textContent=m;t.className=bad?"bad show":"show";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",5000)}
+function modal(h){if(!h)S.mv=null;$("#modal").innerHTML=h?`<div class="ov"><div class="dlg">${h}</div></div>`:""}
+function ask(t,cb){S.cb=cb;modal(`<p>${esc(t)}</p><button class="p" data-a="yes">Ja</button><button data-a="mc">Abbrechen</button>`)}
+async function rpc(fn,a,ok){const{data,error}=await sb.rpc(fn,a);if(error){toast(error.message,1);return null}if(ok)toast(ok);await load();return data==null?true:data}
+async function load(){
+ const r=await Promise.all([sb.from("items").select("*").order("name").order("variant"),sb.from("products").select("*").order("name"),
+  sb.from("product_parts").select("*"),sb.from("jobs").select("*").order("created_at",{ascending:false}),
+  sb.from("stock_movements").select("*").order("ts",{ascending:false}).limit(500),sb.rpc("profile_directory"),sb.from("app_config").select("*"),sb.from("purchases").select("*").order("ordered_at",{ascending:false}).limit(300)]);
+ const e=r.slice(0,6).find(x=>x.error);if(e){toast("Laden fehlgeschlagen: "+e.error.message,1);return}
+ [S.items,S.prods,S.parts,S.jobs,S.mov]=r.slice(0,5).map(x=>x.data);
+ S.profs=Object.fromEntries((r[5].data||[]).map(p=>[p.id,p]));S.cfg=Object.assign({roll_width_cm:30,waste_pct:5},r[6].error?{}:Object.fromEntries((r[6].data||[]).map(c=>[c.key,Number(c.value)])));S.pur=r[7].error?[]:r[7].data;S.me=S.profs[S.user&&S.user.id]||null;
+ const ids=S.jobs.filter(j=>j.status==="neu").map(j=>j.id),rv=ids.length?await sb.from("stock_movements").select("item_id,job_id,delta").eq("kind","auftrag").in("job_id",ids):{data:[]};
+ if(rv.error)toast("Reservierungen nicht geladen: "+rv.error.message,1);S.res=rv.data||[];soft()}
+let pend=false;
+function soft(){const e=document.activeElement;if(e&&e.closest&&e.closest("main")&&/INPUT|SELECT|TEXTAREA/.test(e.tagName))pend=true;else draw()}
+document.addEventListener("focusout",()=>setTimeout(()=>{const e=document.activeElement;if(pend&&!(e&&e.closest&&e.closest("main"))){pend=false;draw()}},150));
+function sub(){if(S.ch)sb.removeChannel(S.ch);const ch=sb.channel("w");
+ ["items","products","product_parts","jobs","stock_movements","purchases"].forEach(t=>ch.on("postgres_changes",{event:"*",schema:"public",table:t},()=>{clearTimeout(sub.t);sub.t=setTimeout(load,300)}));
+ ch.subscribe();S.ch=ch}
+function draw(){
+ const a=$("#app");
+ if(S.user&&S.mfa!=="ok"){a.innerHTML=mfaBox();return}
+ if(!S.user){a.innerHTML=`<div class="login box"><h2>Warenwirtschaft</h2><form id="lf"><input id="em" type="email" placeholder="E-Mail" autocomplete="username" required><input id="pw" type="password" placeholder="Passwort" autocomplete="current-password" required><button class="p">Anmelden</button></form></div>`;return}
+ const V={lager:vLager,wein:vWein,jobs:vJobs,prod:vProd,log:vLog,arch:vArch,save:vSave}[S.tab];
+ a.innerHTML=`<header><b>Warenwirtschaft</b><span>${esc(S.me?S.me.name:"")}${isAdmin()?" (Admin)":""} <button data-a="out">Abmelden</button></span></header>
+ <nav>${TABS.map(([k,t])=>`<button data-a="tab" data-id="${k}" class="${k===S.tab?"on":""}">${t}</button>`).join("")}</nav>
+ <main>${S.me?V():`<p class="bad">Dein Benutzer ist noch nicht freigeschaltet oder die Daten werden geladen …</p>`}</main>`;
+ if(S.tab==="order")updO()}
+function tbl(){
+ const q=S.q.toLowerCase(),F=i=>i.active&&(!S.cat||i.cat===S.cat)&&(lab(i)+" "+i.cat).toLowerCase().includes(q);
+ const std=i=>i.cat==="Textil"&&SIZES.includes(i.variant),tx=[...new Set(S.items.filter(i=>std(i)&&F(i)).map(i=>i.name))],ot=S.items.filter(i=>!std(i)&&F(i));
+ let h="";
+ if(tx.length)h+=`<div class="tw"><table class="mx"><tr><th>Textil</th>${SIZES.map(s=>`<th>${s}</th>`).join("")}<th>Summe</th>${isAdmin()?"<th></th>":""}</tr>${tx.map(n=>{const m=txM(n);
+  return `<tr><td>${esc(n)}</td>${SIZES.map(s=>{const i=m.find(x=>x.variant===s);return i?`<td class="c ${stc(i)}" data-a="item" data-id="${i.id}">${fmt(i.stock)}</td>`:`<td class="c add" data-a="addsize" data-n="${esc(n)}" data-s="${s}" title="Größe ${s} anlegen">+</td>`}).join("")}<td>${fmt(m.reduce((a,i)=>a+Number(i.stock),0))}</td>${isAdmin()?`<td><button class="d" data-a="delmodel" data-n="${esc(n)}" title="Textil mit allen Größen löschen">🗑</button></td>`:""}</tr>`}).join("")}</table></div>`;
+ if(ot.length)h+=`<div class="tw"><table><tr><th>Artikel</th><th>Kategorie</th><th>Bestand</th><th>Mindest</th><th>Status</th><th></th></tr>${ot.map(i=>`<tr><td>${esc(lab(i))}</td><td>${i.cat}</td><td><b>${fmt(i.stock)} ${i.unit}</b></td><td>${fmt(i.min_stock)}</td><td class="${stc(i)}">${{r:"Leer",a:"Nachbestellen",g:"OK"}[stc(i)]}</td><td><button data-a="item" data-id="${i.id}">Buchen</button></td></tr>`).join("")}</table></div>`;
+ return h||`<p class="m">Keine Artikel gefunden.</p>`}
+function arc(){const l=S.items.filter(i=>!i.active);
+ if(!S.arch)return `<button data-a="arch">Archiv anzeigen (${l.length})</button>`;
+ return `<h3>Archiv</h3>${l.length?`<div class="tw"><table><tr><th>Artikel</th><th>Kategorie</th><th>Bestand</th><th></th></tr>${l.map(i=>`<tr><td>${esc(lab(i))}</td><td>${i.cat}</td><td>${fmt(i.stock)} ${i.unit}</td><td>${isAdmin()?`<button data-a="restore" data-id="${i.id}">Wiederherstellen</button> <button class="d" data-a="delarc" data-id="${i.id}">Endgültig löschen</button>`:""}</td></tr>`).join("")}</table></div>`:`<p class="m">Das Archiv ist leer.</p>`}<button data-a="arch">Archiv ausblenden</button>`}
+function vLager(){
+ const low=S.items.filter(i=>i.active&&Number(i.min_stock)>0&&Number(i.stock)<=Number(i.min_stock));
+ const bad=S.items.filter(i=>i.active&&i.cat==="Textil"&&!SIZES.includes(i.variant));
+ return `<h2>Lager</h2>${bad.length?`<div class="box warn"><b class="bad">Textil ohne gültige Größe:</b> ${bad.map(i=>esc(lab(i))).join(", ")} – bitte unten über „Buchen“ eine Größe zuweisen oder den Artikel archivieren.</div>`:""}${low.length?`<div class="box warn"><b>Nachbestellen (${low.length})</b><br>${low.map(i=>`${esc(lab(i))}: ${fmt(i.stock)} von mind. ${fmt(i.min_stock)} ${i.unit}`).join("<br>")}</div>`:""}
+ <div class="bar"><input data-b="q" placeholder="Suchen …" value="${esc(S.q)}"><select data-b="cat"><option value="">Alle Kategorien</option>${CATS.map(c=>`<option${S.cat===c?" selected":""}>${c}</option>`).join("")}</select><button data-a="newitem">+ Neuer Artikel</button></div>
+ <p class="m">Zahl anklicken (Textil) oder „Buchen“, um den Bestand zu ändern. Rot = leer, gelb = unter Mindestbestand.</p><div id="tbl">${tbl()}</div><div id="arc">${arc()}</div>`}
+const vfield=c=>c==="Textil"?`<label>Größe<select id="n3"><option value="*">Alle Größen (Bestand 0)</option>${SIZES.map(s=>`<option>${s}</option>`).join("")}</select></label>`:`<label>Variante (z. B. Farbe)<input id="n3"></label>`;
+function openItem(id){const i=I(id);S.dlg=id;
+ modal(`<h3>${esc(lab(i))}</h3><p>Bestand: <b>${fmt(i.stock)} ${i.unit}</b> · Mindestbestand: ${fmt(i.min_stock)}</p>
+ <label>Zu-/Abgang (z. B. 5 oder -2)<input id="d1" inputmode="decimal"></label><label>Notiz (optional)<input id="d2"></label><div class="fe" id="de"></div><button class="p" data-a="adj">Buchen</button>
+ ${isAdmin()?`<hr><label>Bestand setzen auf<input id="d3" inputmode="decimal"></label><button data-a="setst">Bestand setzen</button><div class="fe" id="ds"></div>
+ <label>Mindestbestand<input id="d4" inputmode="decimal" value="${String(Number(i.min_stock)).replace(".",",")}"></label><button data-a="setmin">Mindestbestand speichern</button><div class="fe" id="dn"></div>
+ <hr><label>Name${i.cat==="Textil"?" (bei Textilien fest, alle Größen gehören zusammen)":""}<input id="d5" value="${esc(i.name)}"${i.cat==="Textil"?" disabled":""}></label>
+ <label>${i.cat==="Textil"?"Größe":"Variante"}${i.cat==="Textil"?`<select id="d6">${(SIZES.includes(i.variant)?SIZES:[i.variant,...SIZES]).map(s=>`<option value="${esc(s)}"${s===i.variant?" selected":""}>${esc(s)||"(keine)"}</option>`).join("")}</select>`:`<input id="d6" value="${esc(i.variant)}">`}</label>
+ <button data-a="saveitem">Name/Variante speichern</button> <button class="d" data-a="archive">Artikel archivieren</button> <button class="d" data-a="delitem">Endgültig löschen</button>`:""}
+ <hr><button data-a="mc">Schließen</button>`)}
+function itemOpts(sel,model){const seen={};return `<option value="">– wählen –</option>`+CATS.map(c=>{
+ const l=S.items.filter(i=>i.active&&i.cat===c&&!(model&&c==="Textil"&&(seen[i.name]?1:(seen[i.name]=1,0))));
+ return l.length?`<optgroup label="${c}">${l.map(i=>`<option value="${i.id}"${i.id===sel?" selected":""}>${esc(model&&c==="Textil"?i.name:lab(i))}</option>`).join("")}</optgroup>`:""}).join("")}
+function vWein(){const w=S.w;
+ return `<h2>Wareneingang</h2><div class="box"><div class="row"><label>Artikel<select data-b="w.item" data-r>${itemOpts(w.item)}</select></label>
+ <label>Menge${w.item&&I(w.item)?" in "+I(w.item).unit:""}<input data-b="w.qty" inputmode="decimal" value="${esc(w.qty)}"></label><button data-a="addline">Hinzufügen</button></div></div>
+ ${w.lines.length?`<table><tr><th>Artikel</th><th>Menge</th><th></th></tr>${w.lines.map((l,x)=>{const i=I(l.id);return `<tr><td>${esc(lab(i))}</td><td>${fmt(l.qty)} ${i?i.unit:""}</td><td><button data-a="rmline" data-id="${x}">✕</button></td></tr>`}).join("")}</table>
+ <label>Lieferant / Notiz (optional)<input data-b="w.note" value="${esc(w.note)}"></label><button class="p" data-a="receive">Einbuchen</button>`:`<p class="m">Noch keine Positionen. Artikel wählen, Menge eintragen, „Hinzufügen“.</p>`}`}
+const hasTex=p=>S.parts.some(x=>x.product_id===p.id&&(I(x.item_id)||{}).cat==="Textil");
+const texName=p=>{const x=S.parts.find(x=>x.product_id===p.id&&(I(x.item_id)||{}).cat==="Textil");return x?I(x.item_id).name:""};
+function needs(p,sz,q){const m={},miss=[];
+ for(const pt of S.parts.filter(x=>x.product_id===p.id)){const it=I(pt.item_id);if(!it)continue;
+  if(it.cat==="Textil"){for(const s of SIZES){const n=n0(sz[s]);if(n>0){const t=S.items.find(x=>x.cat==="Textil"&&x.name===it.name&&x.variant===s&&x.active);
+   if(!t)miss.push(it.name+" "+s);else m[t.id]=(m[t.id]||0)+Number(pt.qty)*n}}}
+  else m[it.id]=(m[it.id]||0)+(pt.motif_h_cm!=null?foilM(Number(pt.motif_h_cm),Number(pt.motif_w_cm),q):Number(pt.qty)*q)}
+ return{m,miss}}
+function chk(){const o=S.o,p=S.prods.find(x=>x.id===o.pid);if(!p)return{h:`<p class="m">Bitte ein Produkt wählen.</p>`,ok:false,q:0};
+ const tex=hasTex(p),q=tex?SIZES.reduce((a,s)=>a+n0(o.sz[s]),0):n0(o.qty);
+ if(!q)return{h:`<p class="m">Bitte ${tex?"die Größen":"die Stückzahl"} eingeben.</p>`,ok:false,q};
+ const{m,miss}=needs(p,o.sz,q);let ok=!miss.length&&o.kunde.trim()!=="";
+ const rows=Object.keys(m).map(id=>{const i=I(id),need=Math.round(m[id]*1000)/1000,fehlt=need-Number(i.stock)>1e-9;if(fehlt)ok=false;
+  return `<tr class="${fehlt?"r":"g"}"><td>${esc(lab(i))}</td><td>${fmt(need)} ${i.unit}</td><td>${fmt(i.stock)} ${i.unit}</td><td>${fehlt?"fehlt "+fmt(need-Number(i.stock)):"OK"}</td></tr>`}).join("");
+ return{q,ok,h:`<p><b>${q} Stück</b></p>${miss.length?`<p class="bad">Diese Größe gibt es nicht: ${esc(miss.join(", "))}</p>`:""}<div class="tw"><table><tr><th>Artikel</th><th>Braucht</th><th>Hat</th><th></th></tr>${rows}</table></div>`}}
+function updO(){const c=chk(),e=$("#chk"),b=$("#bk");if(e)e.innerHTML=c.h;if(b)b.disabled=!c.ok}
+function vOrder(){const o=S.o,p=S.prods.find(x=>x.id===o.pid),tex=p&&hasTex(p);
+ return `<h2>Neuer Auftrag</h2><div class="box"><label>Produkt<select data-b="o.pid" data-r><option value="">– wählen –</option>${S.prods.map(x=>`<option value="${x.id}"${x.id===o.pid?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
+ <div class="row"><label>Kunde<input data-b="o.kunde" value="${esc(o.kunde)}"></label><label>Termin<input type="date" data-b="o.termin" value="${esc(o.termin)}"></label>
+ ${p&&!tex?`<label>Stückzahl<input data-b="o.qty" inputmode="numeric" value="${esc(o.qty)}"></label>`:""}</div>
+ ${tex?`<p class="m">Größen (Stück je Größe):</p><div class="sz">${txM(texName(p)).map(i=>`<label>${i.variant}<input data-b="o.sz.${i.variant}" inputmode="numeric" value="${esc(o.sz[i.variant]||"")}"></label>`).join("")}</div>`:""}</div>
+ <div id="chk"></div><button class="p" id="bk" data-a="book" disabled>Auftrag anlegen und Material abbuchen</button>`}
+function vJobs(){return `<h2>Aufträge</h2><div class="board">${ST.map(([k,t],x)=>{const l=S.jobs.filter(j=>j.status===k);
+ return `<section><h3>${t} <small class="m">${l.length}</small></h3>${l.map(j=>`<div class="card"><b>${esc(j.customer)}</b><br>${j.qty}× ${esc(j.product_name)}
+ ${j.sizes?`<br><small>${j.sizes.map(s=>esc(s.size)+" × "+s.qty).join(", ")}</small>`:""}${j.due_date?`<br><small>Termin: ${dfmt(j.due_date)}</small>`:""}
+ <div class="btns">${x>0?`<button data-a="adv" data-id="${j.id}" data-s="${ST[x-1][0]}">←</button>`:""}${x<3?`<button data-a="adv" data-id="${j.id}" data-s="${ST[x+1][0]}">→</button>`:""}${k==="neu"?`<button class="d" data-a="cancel" data-id="${j.id}">Stornieren</button>`:""}</div></div>`).join("")}</section>`}).join("")}</div>`}
+const partTxt=x=>{const i=I(x.item_id);
+ if(isFoil(i)&&x.motif_h_cm!=null)return esc(lab(i))+(x.label?" – "+esc(x.label):"")+": "+fmt(x.motif_h_cm)+" × "+fmt(x.motif_w_cm)+" cm (≈ "+fmt(x.qty)+" m)";
+ return esc(i&&i.cat==="Textil"?i.name+" (nach Größe)":lab(i))+" × "+fmt(x.qty)+(isFoil(i)?" m":"")};
+const fprev=x=>{const h=num((x&&x.h)||""),w=num((x&&x.w)||"");if(!(h>0&&w>0))return "";
+ if(Math.min(h,w)>S.cfg.roll_width_cm)return "Passt nicht auf die Rolle (eine Seite höchstens "+S.cfg.roll_width_cm+" cm)";
+ return "≈ "+fmt(foilM(h,w,1))+" m pro Stück (inkl. "+S.cfg.waste_pct+" % Verschleiß)"};
+function vProd(){const f=S.pf;
+ return `<h2>Produkte</h2><div class="tw"><table><tr><th>Produkt</th><th>Teile</th><th></th></tr>${S.prods.map(p=>`<tr><td>${esc(p.name)}</td><td>${S.parts.filter(x=>x.product_id===p.id).map(partTxt).join("<br>")}</td>
+ <td><button data-a="editp" data-id="${p.id}">Bearbeiten</button>${isAdmin()?` <button class="d" data-a="delp" data-id="${p.id}">Löschen</button>`:""}</td></tr>`).join("")}</table></div>
+ <div class="box"><h3>${f.id?"Produkt bearbeiten":"Neues Produkt"}</h3><label>Name<input data-b="pf.name" value="${esc(f.name)}"></label>
+ ${f.parts.map((x,k)=>`<div class="row"><label>Teil<select data-b="pf.parts.${k}.item" data-r>${itemOpts(x.item,true)}</select></label>${isFoil(I(x.item))?`<label>Bezeichnung (z. B. Nummer)<input data-b="pf.parts.${k}.label" value="${esc(x.label||"")}"></label><label>Höhe (cm)<input data-b="pf.parts.${k}.h" inputmode="decimal" value="${esc(x.h||"")}"></label><label>Breite (cm)<input data-b="pf.parts.${k}.w" inputmode="decimal" value="${esc(x.w||"")}"></label><span class="m" id="fp${k}">${fprev(x)}</span>`:`<label>Menge pro Stück<input data-b="pf.parts.${k}.qty" inputmode="decimal" value="${esc(x.qty)}"></label>`}<button data-a="rmpart" data-id="${k}">✕</button></div>`).join("")}
+ <p class="m">Textilien werden hier ohne Größe gewählt, die Größe kommt beim Auftrag. Bei Flex- und Flockfolie gibst du Höhe und Breite des Motivs in cm an; der Verbrauch in Metern wird aus der Rollenbreite (${S.cfg.roll_width_cm} cm) und ${S.cfg.waste_pct} % Verschleiß berechnet.</p>
+ <button data-a="addpart">+ Teil</button> <button class="p" data-a="savep">Speichern</button> ${f.id?`<button data-a="newp">Abbrechen</button>`:""}</div>`}
+function vLog(){const K={anfangsbestand:"Anfangsbestand",wareneingang:"Wareneingang",korrektur:"Korrektur",setzen:"Bestand gesetzt",auftrag:"Auftrag",storno:"Storno",loeschung:"Gelöscht"};
+ return `<h2>Journal</h2><div class="tw"><table><tr><th>Zeit</th><th>Art</th><th>Artikel</th><th>Änderung</th><th>Neu</th><th>Von</th><th>Notiz</th></tr>${S.mov.map(m=>{const i=I(m.item_id);
+ return `<tr><td>${new Date(m.ts).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})}</td><td>${K[m.kind]||m.kind}</td><td>${i?esc(lab(i)):esc((m.item_label||"")+" (gelöscht)")}</td><td>${Number(m.delta)>0?"+":""}${fmt(m.delta)}</td><td>${fmt(m.stock_after)}</td><td>${esc((S.profs[m.user_id]||{}).name||"")}</td><td>${esc(m.note||"")}</td></tr>`}).join("")}</table></div>`}
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.b;if(!k)return;const p=k.split(".");let o=S;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=e.target.value;
+ if(p[0]==="o")updO();if(p[0]==="pf"&&p[1]==="parts"&&(p[3]==="h"||p[3]==="w")){const el=$("#fp"+p[2]);if(el)el.textContent=fprev(S.pf.parts[p[2]])}if(p[0]==="q"||p[0]==="cat"){const t=$("#tbl");if(t)t.innerHTML=tbl()}});
+document.addEventListener("change",e=>{if(e.target.id==="n2"&&$("#vf"))$("#vf").innerHTML=vfield(e.target.value);if(e.target.dataset&&e.target.dataset.r!==undefined){if(S.mv&&e.target.closest("#modal"))modal(S.mv());else draw();if($("#chk"))updO()}});
+document.addEventListener("submit",async e=>{e.preventDefault();if(e.target.id==="lf"){const{error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(error)toast("E-Mail oder Passwort falsch",1)}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=b.dataset.a,id=b.dataset.id;
+ const val=s=>{const el=$(s);return el?el.value:""};
+ if(a==="tab"){S.tab=id;draw()}
+ else if(a==="out"){await sb.auth.signOut()}
+ else if(a==="mc"){modal("")}
+ else if(a==="yes"){modal("");const f=S.cb;S.cb=null;if(f)f()}
+ else if(a==="item")openItem(id);
+ else if(a==="adj"){const it=I(S.dlg),raw=val("#d1").trim(),stk=!!it&&it.unit==="Stk",v=stk?(swhole(raw)?+raw:NaN):num(raw);if(!v||isNaN(v))return fe("de",stk?"Bitte eine ganze Zahl ungleich 0 eintragen, z. B. 5 oder -2":"Bitte eine Zahl ungleich 0 eintragen (höchstens 3 Nachkommastellen)");fe("de","");
+  if(await rpci("adjust_stock",{p_item:S.dlg,p_delta:v,p_note:val("#d2")||null},"de","Gebucht"))modal("")}
+ else if(a==="setst"){const it=I(S.dlg),raw=val("#d3").trim(),stk=!!it&&it.unit==="Stk",v=stk?(whole(raw)?+raw:NaN):num(raw);if(isNaN(v)||v<0)return fe("ds",stk?"Bitte eine ganze Zahl ab 0 eintragen":"Bitte eine Zahl ab 0 eintragen (höchstens 3 Nachkommastellen)");fe("ds","");
+  if(await rpci("set_stock",{p_item:S.dlg,p_new:v,p_note:null},"ds","Bestand gesetzt"))modal("")}
+ else if(a==="setmin"){const it=I(S.dlg),raw=val("#d4").trim(),stk=!!it&&it.unit==="Stk",v=stk?(whole(raw)?+raw:NaN):num(raw);if(isNaN(v)||v<0)return fe("dn",stk?"Bitte eine ganze Zahl ab 0 eintragen":"Bitte eine Zahl ab 0 eintragen (höchstens 3 Nachkommastellen)");fe("dn","");
+  const{error}=await sb.rpc("admin_update_item",{p_item:S.dlg,p_min_stock:v});if(error)return fe("dn",error.message);modal("");toast("Gespeichert");load()}
+ else if(a==="addsize"){S.add={n:b.dataset.n,s:b.dataset.s};const ref=txM(S.add.n)[0];
+  modal(`<h3>${esc(S.add.n)} – Größe ${esc(S.add.s)} anlegen</h3><label>Anfangsbestand<input id="a1" inputmode="decimal" value="0"></label>
+  <label>Mindestbestand<input id="a2" inputmode="decimal" value="${ref?String(Number(ref.min_stock)).replace(".",","):"0"}"></label>
+  <div class="fe" id="ea"></div><button class="p" data-a="mksize">Anlegen</button><button data-a="mc">Abbrechen</button>`)}
+ else if(a==="mksize"){if(!whole(val("#a1"))||!whole(val("#a2")))return fe("ea","Anfangs- und Mindestbestand bitte als ganze Zahlen ab 0 eintragen");fe("ea","");const st=+val("#a1").trim(),mi=+val("#a2").trim();
+  if(await rpci("create_item",{p_name:S.add.n,p_cat:"Textil",p_variant:S.add.s,p_min:mi,p_stock:st},"ea","Größe "+S.add.s+" angelegt"))modal("")}
+ else if(a==="newitem")modal(`<h3>Neuer Artikel</h3><label>Name<input id="n1"></label><label>Kategorie<select id="n2">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></label>
+  <div id="vf">${vfield("Textil")}</div><label>Mindestbestand<input id="n4" inputmode="decimal" value="0"></label><label>Anfangsbestand<input id="n5" inputmode="decimal" value="0"></label>
+  <div class="fe" id="en"></div><button class="p" data-a="mkitem">Anlegen</button><button data-a="mc">Abbrechen</button>`)
+ else if(a==="mkitem"){const c=val("#n2"),v=val("#n3"),foil=c==="Flexfolie"||c==="Flockfolie",r4=val("#n4").trim(),r5=val("#n5").trim();if(!val("#n1").trim())return fe("en","Bitte einen Namen eintragen");const okn=x=>foil?(!isNaN(num(x))&&num(x)>=0):whole(x);if(!okn(r4)||!okn(r5))return fe("en",foil?"Mindest- und Anfangsbestand bitte als Zahl ab 0 eintragen (Meter, höchstens 3 Nachkommastellen)":"Mindest- und Anfangsbestand bitte als ganze Zahlen ab 0 eintragen");fe("en","");const mi=foil?num(r4):+r4,st=foil?num(r5):+r5;
+  if(c==="Textil"&&v==="*"){if(st>0)return fe("en","Bei „Alle Größen“ bitte Anfangsbestand 0 lassen und den Bestand danach je Größe buchen");
+   let neu=0,skip=0;for(const s of SIZES){const{error}=await sb.rpc("create_item",{p_name:val("#n1"),p_cat:c,p_variant:s,p_min:mi,p_stock:0});
+    if(!error)neu++;else if(/gibt es schon/.test(error.message))skip++;else return fe("en",s+": "+error.message)}
+   toast(neu+" Größen neu angelegt"+(skip?", "+skip+" waren schon vorhanden":""));modal("");load()}
+  else if(await rpci("create_item",{p_name:val("#n1"),p_cat:c,p_variant:v,p_min:mi,p_stock:st},"en","Artikel angelegt"))modal("")}
+ else if(a==="saveitem"){const n=val("#d5").trim();if(!n)return toast("Bitte einen Namen eintragen",1);
+  const{error}=await sb.rpc("admin_update_item",{p_item:S.dlg,p_name:n,p_variant:val("#d6").trim()});if(error)return toast(error.code==="23505"?"Diesen Artikel gibt es schon":error.code==="23514"?"Bei Textilien muss die Größe 152, 164, S, M, L, XL oder XXL sein":error.message,1);modal("");toast("Gespeichert");load()}
+ else if(a==="arch"){S.arch=!S.arch;draw()}
+ else if(a==="delitem"||a==="delarc"){const iid=a==="delitem"?S.dlg:id,i=I(iid);
+  ask(`„${lab(i)}“ endgültig löschen? ${Number(i.stock)>0?"Der Bestand von "+fmt(i.stock)+" "+i.unit+" wird ausgebucht. ":""}Im Journal bleibt der Name erhalten. Das kann nicht rückgängig gemacht werden.`,()=>rpc("delete_item",{p_item:iid},"Artikel gelöscht"))}
+ else if(a==="delmodel"){const n=b.dataset.n,all=S.items.filter(i=>i.cat==="Textil"&&i.name===n),sum=all.reduce((x,i)=>x+Number(i.stock),0);
+  ask(`Textil „${n}“ mit allen ${all.length} Einträgen (auch archivierte) endgültig löschen? ${sum>0?"Der Bestand von "+fmt(sum)+" Stück wird ausgebucht. ":""}Im Journal bleiben die Namen erhalten. Das kann nicht rückgängig gemacht werden.`,()=>rpc("delete_textile_model",{p_name:n},"Textil gelöscht"))}
+ else if(a==="restore"){const{error}=await sb.rpc("admin_update_item",{p_item:id,p_active:true});
+  if(error)return toast(error.code==="23514"?"Dieses Textil hat keine gültige Größe und kann nicht wiederhergestellt werden. Bitte endgültig löschen.":error.message,1);toast("Wiederhergestellt");load()}
+ else if(a==="archive")ask("Artikel archivieren? Er verschwindet aus Lager und Auswahllisten, das Journal bleibt erhalten.",async()=>{const{error}=await sb.rpc("admin_update_item",{p_item:S.dlg,p_active:false});if(error)toast(error.message,1);else{toast("Archiviert");load()}});
+ else if(a==="addline"){const q=num(S.w.qty);if(!S.w.item)return toast("Bitte einen Artikel wählen",1);if(isNaN(q)||q<=0)return toast("Bitte eine Menge größer 0 eintragen",1);
+  S.w.lines.push({id:S.w.item,qty:q});S.w.qty="";draw()}
+ else if(a==="rmline"){S.w.lines.splice(+id,1);draw()}
+ else if(a==="receive"){b.disabled=true;if(await rpc("receive_goods",{p_lines:S.w.lines.map(l=>({item_id:l.id,qty:l.qty})),p_note:S.w.note.trim()||null},"Wareneingang gebucht")){S.w.lines=[];S.w.note="";S.w.item="";draw()}else b.disabled=false}
+ else if(a==="book"){const o=S.o,p=S.prods.find(x=>x.id===o.pid),c=chk();if(!p||!c.ok)return;b.disabled=true;
+  const sz=hasTex(p)?SIZES.filter(s=>n0(o.sz[s])>0).map(s=>({size:s,qty:n0(o.sz[s])})):null;
+  const r=await rpc("book_order",{p_product:p.id,p_qty:c.q,p_customer:o.kunde.trim(),p_due:o.termin||null,p_sizes:sz},"Auftrag angelegt, Material abgebucht");
+  if(r){S.o.kunde="";S.o.qty="1";S.o.sz={};S.o.termin=""}draw()}
+ else if(a==="adv")await rpc("set_job_status",{p_job:id,p_status:b.dataset.s});
+ else if(a==="cancel")ask("Auftrag stornieren? Das Material wird zurück ins Lager gebucht.",()=>rpc("cancel_order",{p_job:id},"Storniert, Material zurückgebucht"));
+ else if(a==="editp"){const p=S.prods.find(x=>x.id===id);S.pf={id,name:p.name,parts:S.parts.filter(x=>x.product_id===id).map(x=>{const i=I(x.item_id);return{item:i&&i.cat==="Textil"&&txM(i.name)[0]?txM(i.name)[0].id:x.item_id,qty:String(Number(x.qty)).replace(".",","),h:x.motif_h_cm!=null?String(Number(x.motif_h_cm)).replace(".",","):"",w:x.motif_w_cm!=null?String(Number(x.motif_w_cm)).replace(".",","):"",label:x.label||""}})};openProd()}
+ else if(a==="newp"){S.pf={id:null,name:"",parts:[{item:"",qty:"1"}]};draw()}
+ else if(a==="addpart"){S.pf.parts.push({item:"",qty:"1"});redo()}
+ else if(a==="rmpart"){S.pf.parts.splice(+id,1);if(!S.pf.parts.length)S.pf.parts.push({item:"",qty:"1"});redo()}
+ else if(a==="savep"){const f=S.pf,ps=f.parts.filter(x=>x.item);if(!f.name.trim())return fe("ep","Bitte einen Produktnamen eintragen");if(!ps.length)return fe("ep","Mindestens ein Teil wählen");
+  let bad="";const parts=ps.map(x=>{const it=I(x.item);
+   if(isFoil(it)){const fh=num(x.h||""),fw=num(x.w||"");
+    if(!(fh>0&&fw>0)||Math.round(fh*100)/100!==fh||Math.round(fw*100)/100!==fw){bad="Bei Folien bitte Höhe und Breite in cm angeben (größer 0, höchstens 2 Nachkommastellen)";return{}}
+    if(Math.min(fh,fw)>S.cfg.roll_width_cm){bad="Das Motiv passt nicht auf die Rolle: eine Seite darf höchstens "+S.cfg.roll_width_cm+" cm haben";return{}}
+    return{item_id:x.item,h_cm:fh,w_cm:fw,label:(x.label||"").trim()}}
+   const q=num(x.qty);if(!(q>0))bad="Mengen müssen größer 0 sein (max. 3 Nachkommastellen)";return{item_id:x.item,qty:q}});
+  if(bad)return fe("ep",bad);fe("ep","");
+  if(await rpci("save_product",{p_id:f.id,p_name:f.name,p_parts:parts},"ep","Produkt gespeichert")){S.pf={id:null,name:"",parts:[{item:"",qty:"1"}]};modal("");draw()}}
+ else if(a==="delp")ask("Produkt wirklich löschen?",async()=>{const{error}=await sb.rpc("admin_delete_product",{p_id:id});if(error)toast(error.message,1);else{toast("Gelöscht");load()}})});
+sb.auth.onAuthStateChange((_e,s)=>{const u=s&&s.user||null;if((u&&u.id)===(S.user&&S.user.id))return;S.user=u;S.mfa=null;S.enr=null;
+ if(u){setTimeout(()=>gate(),0)}else{if(S.ch)sb.removeChannel(S.ch);S.ch=null;S.me=null;draw()}});
+draw();
+</script>
+<script>
+/* ===== V6 ===== */
+const KIND={anfangsbestand:"Anfangsbestand",wareneingang:"Wareneingang",korrektur:"Korrektur",setzen:"Bestand gesetzt",auftrag:"Auftrag",storno:"Storno",loeschung:"Gelöscht"};
+const cmp=(a,b)=>String(a).localeCompare(String(b),"de",{numeric:true,sensitivity:"base"});
+const today=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Berlin"});
+const dt=d=>d?new Date(d).toLocaleDateString("de-DE"):"";
+const fe=(id,m)=>{const e=$("#"+id);if(e){e.textContent=m||"";e.style.display=m?"block":"none"}return !m};
+const ferr=id=>`<div class="fe" id="${id}"></div>`;
+const redo=()=>{if(S.mv){modal(S.mv());if($("#chk"))updO()}else draw()};
+function mo(fn){S.mv=null;modal(fn());S.mv=fn;if($("#chk"))updO()}
+const qn=(i,v)=>{v=String(v).trim();if(i&&i.unit==="Stk")return /^\d+$/.test(v)&&+v>0?+v:NaN;const n=num(v);return n>0?n:NaN};
+async function rpci(fn,a,eid,ok){const{data,error}=await sb.rpc(fn,a);if(error){fe(eid,error.message);return null}fe(eid,"");if(ok)toast(ok);await load();return data==null?true:data}
+const ob=id=>S.pur.filter(x=>x.status==="bestellt"&&x.item_id===id).reduce((a,x)=>a+Number(x.qty),0);
+const obt=i=>{const n=ob(i.id);return n>0?` <small class="m">+${fmt(n)} bestellt</small>`:""};
+/* Lager */
+function tbl(){
+ if(S.cat==="res")return resTbl();
+ const q=S.q.toLowerCase(),std=i=>i.cat==="Textil"&&SIZES.includes(i.variant),F=i=>i.active&&(!S.cat||i.cat===S.cat)&&(lab(i)+" "+i.cat).toLowerCase().includes(q);
+ const names=[...new Set(S.items.filter(i=>std(i)&&F(i)).map(i=>i.name))].sort(cmp);
+ const ot=S.items.filter(i=>!std(i)&&F(i)).sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||cmp(a.name,b.name)||cmp(a.variant,b.variant));
+ let h="";
+ if(names.length)h+=`<div class="tw"><table class="mx"><tr><th>Name</th>${SIZES.map(s=>`<th>${s}</th>`).join("")}<th>Summe</th><th></th></tr>${names.map(n=>{const m=txM(n);
+  return `<tr><td>${esc(n)}</td>${SIZES.map(s=>{const i=m.find(x=>x.variant===s);return i?`<td class="${stc(i)}">${fmt(i.stock)}${obt(i)}</td>`:`<td class="c add" data-a="addsize" data-n="${esc(n)}" data-s="${s}" title="Größe ${s} anlegen">+</td>`}).join("")}<td>${fmt(m.reduce((a,i)=>a+Number(i.stock),0))}</td>
+  <td class="act"><button data-a="editm" data-n="${esc(n)}" aria-label="Bearbeiten" title="Bearbeiten">✎</button>${isAdmin()?` <button class="d" data-a="delmodel" data-n="${esc(n)}" aria-label="Löschen" title="Löschen">🗑</button>`:""}</td></tr>`}).join("")}</table></div>`;
+ if(ot.length)h+=`<div class="tw"><table><tr><th>Name</th><th>Variante</th><th>Kategorie</th><th>Bestand</th><th>Mindest</th><th>Status</th><th></th></tr>${ot.map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.variant)}</td><td>${i.cat}</td><td><b>${fmt(i.stock)} ${i.unit}</b>${obt(i)}</td><td>${fmt(i.min_stock)}</td><td class="${stc(i)}">${{r:"Leer",a:"Nachbestellen",g:"OK"}[stc(i)]}</td>
+  <td class="act"><button data-a="edita" data-id="${i.id}" aria-label="Bearbeiten" title="Bearbeiten">✎</button>${isAdmin()?` <button class="d" data-a="delarc" data-id="${i.id}" aria-label="Löschen" title="Löschen">🗑</button>`:""}</td></tr>`).join("")}</table></div>`;
+ return h||`<p class="m">Keine Artikel gefunden.</p>`}
+function vLager(){
+ const low=S.items.filter(i=>i.active&&Number(i.min_stock)>0&&Number(i.stock)<=Number(i.min_stock)),bad=S.items.filter(i=>i.active&&i.cat==="Textil"&&!SIZES.includes(i.variant));
+ const cnt=c=>S.items.filter(i=>i.active&&(!c||i.cat===c)).length;
+ return `<h2>Lager</h2>${bad.length?`<div class="box warn"><b class="bad">Textil ohne gültige Größe:</b> ${bad.map(i=>esc(lab(i))).join(", ")} – bitte unten über ✎ eine Größe zuweisen oder löschen.</div>`:""}
+ ${low.length?`<div class="box warn"><b>Nachbestellen (${low.length})</b><br>${low.map(i=>`${esc(lab(i))}: ${fmt(i.stock)} von mind. ${fmt(i.min_stock)} ${i.unit}${ob(i.id)>0?` (bestellt: ${fmt(ob(i.id))})`:""}`).join("<br>")}</div>`:""}
+ <div class="bar"><input data-b="q" placeholder="Suchen (Name, Variante) …" value="${esc(S.q)}"><button data-a="newitem">+ Neuer Artikel</button></div>
+ <div class="tabs">${[["","Alle"],...CATS.map(c=>[c,c]),["res","Reserviert"]].map(([k,t])=>`<button data-a="lcat" data-id="${k}" class="${S.cat===k?"on":""}">${t} <small>${k==="res"?new Set((S.res||[]).map(r=>r.job_id)).size:cnt(k)}</small></button>`).join("")}</div><div id="tbl">${tbl()}</div>`}
+const mHtml=()=>{const n=S.mn,m=txM(n);return `<h3>${esc(n)}</h3><div class="tw"><table><tr><th>Größe</th><th>Bestand</th><th>Mindest</th><th>± buchen</th></tr>${m.map(i=>`<tr><td>${i.variant}</td><td>${fmt(i.stock)}${obt(i)}</td>
+ <td>${isAdmin()?`<input class="sm" id="mm${i.id}" inputmode="numeric" value="${fmt(i.min_stock)}">`:fmt(i.min_stock)}</td><td><input class="sm" id="md${i.id}" inputmode="numeric" placeholder="+5 / -2"> <button data-a="mbook" data-id="${i.id}">Buchen</button></td></tr>`).join("")}</table></div>
+ ${ferr("me")}${isAdmin()?`<button data-a="msavemin">Mindestbestände speichern</button> <button class="d" data-a="march">Textil archivieren</button> `:""}<button data-a="mc">Schließen</button>`};
+/* Wareneingang: bestellt -> angekommen */
+const poHtml=()=>{const p=S.po,names=[...new Set(S.items.filter(i=>i.active&&(!p.cat||i.cat===p.cat)).map(i=>i.name))].sort(cmp),
+ vars=S.items.filter(i=>i.active&&i.name===p.name&&(!p.cat||i.cat===p.cat)).sort((a,b)=>SIZES.indexOf(a.variant)-SIZES.indexOf(b.variant)||cmp(a.variant,b.variant));
+ if(vars.length&&!vars.some(i=>i.id===p.var))p.var=vars[0].id;if(!vars.length)p.var="";const it=I(p.var);
+ return `<h3>Bestellen</h3><label>Kategorie<select data-b="po.cat" data-r><option value="">Alle Kategorien</option>${CATS.map(c=>`<option${p.cat===c?" selected":""}>${c}</option>`).join("")}</select></label>
+ <label>Name (tippen oder wählen)<input list="dl" data-b="po.name" data-r value="${esc(p.name)}" autocomplete="off"><datalist id="dl">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist></label>
+ ${vars.length?`<label>Variante<select data-b="po.var">${vars.map(i=>`<option value="${i.id}"${i.id===p.var?" selected":""}>${esc(i.variant||"–")}</option>`).join("")}</select></label>`:""}
+ <label>Menge${it?" in "+it.unit:""}<input data-b="po.qty" inputmode="decimal" value="${esc(p.qty)}"></label><button data-a="poadd">+ Hinzufügen</button>${ferr("pe")}
+ ${p.lines.length?`<table><tr><th>Artikel</th><th>Menge</th><th></th></tr>${p.lines.map((l,k)=>{const i=I(l.id);return `<tr><td>${esc(lab(i))}</td><td>${fmt(l.qty)} ${i?i.unit:""}</td><td><button data-a="porm" data-id="${k}" aria-label="Entfernen">✕</button></td></tr>`}).join("")}</table>`:""}
+ <label>Lieferant (optional)<input data-b="po.sup" value="${esc(p.sup)}"></label><button class="p" data-a="podone">Fertig – als bestellt eintragen</button> <button data-a="mc">Abbrechen</button>`};
+const wl=()=>{const q=(S.wq||"").toLowerCase(),f=x=>{const i=I(x.item_id);return((i?lab(i):x.item_label||"")+" "+(x.supplier||"")).toLowerCase().includes(q)};
+ const o=S.pur.filter(x=>x.status==="bestellt"&&f(x)),d=S.pur.filter(x=>x.status==="angekommen"&&!x.archived_at&&f(x)).slice(0,40);
+ const row=(x,open)=>{const i=I(x.item_id),u=i?i.unit:"";return `<tr><td>${dt(open?x.ordered_at:x.arrived_at)}</td><td>${esc(i?i.name:x.item_label||"")}</td><td>${esc(i?i.variant:"")}</td><td>${esc(i?i.cat:x.item_cat||"")}</td>
+  <td>${fmt(open?x.qty:x.received_qty)} ${u}${!open&&Number(x.received_qty)!==Number(x.qty)?` <small class="bad">bestellt: ${fmt(x.qty)}</small>`:""}</td><td>${esc(x.supplier||"")}</td>
+  ${open?`<td class="act"><button class="p" data-a="arrive" data-id="${x.id}">Angekommen</button> <button class="d" data-a="cancelpo" data-id="${x.id}">Stornieren</button></td>`:`<td class="act"><button data-a="pu_arch" data-id="${x.id}">Archivieren</button></td>`}</tr>`};
+ const th=(t,e)=>`<tr><th>${t}</th><th>Name</th><th>Variante</th><th>Kategorie</th><th>Menge</th><th>Lieferant</th><th></th></tr>`;
+ return `<h3>Bestellt – unterwegs <small class="m">${o.length}</small></h3>${o.length?`<div class="tw"><table>${th("Bestellt am",1)}${o.map(x=>row(x,1)).join("")}</table></div>`:`<p class="m">Keine offenen Bestellungen.</p>`}
+ <h3>Angekommen – im Lager eingebucht</h3>${d.length?`<div class="tw"><table>${th("Angekommen am",0)}${d.map(x=>row(x,0)).join("")}</table></div>`:`<p class="m">Noch nichts eingegangen.</p>`}`};
+function vWein(){return `<h2>Wareneingang</h2><div class="bar"><input data-b="wq" placeholder="Suchen (Artikel, Lieferant) …" value="${esc(S.wq||"")}"><button data-a="puarc">Archiv</button><button class="p" data-a="newpo">+ Bestellen</button></div><div id="wl">${wl()}</div>`}
+/* Aufträge */
+const ordHtml=()=>{const o=S.o,p=S.prods.find(x=>x.id===o.pid),tex=p&&hasTex(p);
+ return `<h3>Neuer Auftrag</h3><label>Produkt (tippen oder wählen)<input list="pl" data-b="o.pname" data-r value="${esc(o.pname||"")}" autocomplete="off"><datalist id="pl">${S.prods.filter(x=>!x.archived).map(x=>`<option value="${esc(x.name)}">`).join("")}</datalist></label>${ferr("oe_p")}
+ <label>Kunde<input data-b="o.kunde" value="${esc(o.kunde)}"></label>${ferr("oe_k")}
+ <label>Abgabetermin<input type="date" min="${today()}" data-b="o.termin" value="${esc(o.termin)}"></label>${ferr("oe_t")}
+ ${p&&!tex?`<label>Stückzahl<input data-b="o.qty" inputmode="numeric" value="${esc(o.qty)}"></label>`:""}
+ ${tex?`<p class="m">Größen (Stück je Größe):</p><div class="sz">${txM(texName(p)).map(i=>`<label>${i.variant}<input data-b="o.sz.${i.variant}" inputmode="numeric" value="${esc(o.sz[i.variant]||"")}"></label>`).join("")}</div>`:""}${ferr("oe_q")}
+ <div id="chk"></div>${ferr("oe_m")}<button class="p" data-a="obook">Auftrag anlegen und Material abbuchen</button> <button data-a="mc">Abbrechen</button>`};
+function updO(){const e=$("#chk");if(e)e.innerHTML=chk().h}
+const ajobs=q=>{q=(q||"").toLowerCase();const L=S.jobs.filter(j=>(j.archived_at||j.status==="storniert")&&(j.customer+" "+j.product_name).toLowerCase().includes(q));return L.length?`<div class="tw"><table><tr><th>Kunde</th><th>Produkt</th><th>Stück</th><th>Termin</th><th>Status</th><th></th></tr>${L.map(j=>`<tr><td>${esc(j.customer)}</td><td>${esc(j.product_name)}</td><td>${j.qty}</td><td>${dt(j.due_date)}</td><td>${j.status==="storniert"?"Storniert":"Geliefert"}</td><td>${j.archived_at?`<button data-a="jrest" data-id="${j.id}">Wiederherstellen</button>`:""}</td></tr>`).join("")}</table></div>`:`<p class="m">Keine archivierten Aufträge.</p>`};
+const brd=()=>{const q=(S.jq||"").toLowerCase(),L=S.jobs.filter(j=>!j.archived_at&&j.status!=="storniert"&&(j.customer+" "+j.product_name).toLowerCase().includes(q)).sort((a,b)=>cmp(a.due_date||"",b.due_date||""));
+ return `<div class="board">${ST.map(([k,t],x)=>{const l=L.filter(j=>j.status===k);return `<section><h3>${t} <small class="m">${l.length}</small></h3>${l.map(j=>{const late=k!=="geliefert"&&j.due_date&&j.due_date<today();
+  return `<div class="card${late?" late":""}"><b>${esc(j.customer)}</b><br>${j.qty}× ${esc(j.product_name)}${j.sizes?`<br><small>${j.sizes.map(s=>esc(s.size)+" × "+s.qty).join(", ")}</small>`:""}${j.due_date?`<br><small${late?' class="bad"':""}>Termin: ${dfmt(j.due_date)}${late?" – überfällig":""}</small>`:""}
+  <div class="btns">${x>0?`<button data-a="adv" data-id="${j.id}" data-s="${ST[x-1][0]}" aria-label="Zurück">←</button>`:""}${x<3?`<button data-a="adv" data-id="${j.id}" data-s="${ST[x+1][0]}" aria-label="Weiter">→</button>`:""}${k==="neu"?`<button class="d" data-a="cancel" data-id="${j.id}">Stornieren</button>`:""}${k==="geliefert"?`<button data-a="jarch" data-id="${j.id}">Archivieren</button>`:""}</div></div>`}).join("")}</section>`}).join("")}</div>`};
+function vJobs(){return `<h2>Aufträge</h2><div class="bar"><input data-b="jq" placeholder="Suchen (Kunde, Produkt) …" value="${esc(S.jq||"")}"><button data-a="jarc">Archiv</button><button class="p" data-a="newo">+ Neuer Auftrag</button></div><div id="brd">${brd()}</div>`}
+/* Produkte */
+const pfHtml=()=>{const f=S.pf;return `<h3>${f.id?"Produkt bearbeiten":"Neues Produkt"}</h3><label>Name<input data-b="pf.name" value="${esc(f.name)}"></label>
+ ${f.parts.map((x,k)=>`<div class="row"><label>Teil<select data-b="pf.parts.${k}.item" data-r>${itemOpts(x.item,true)}</select></label>${isFoil(I(x.item))?`<label>Bezeichnung (z. B. Nummer)<input data-b="pf.parts.${k}.label" value="${esc(x.label||"")}"></label><label>Höhe (cm)<input data-b="pf.parts.${k}.h" inputmode="decimal" value="${esc(x.h||"")}"></label><label>Breite (cm)<input data-b="pf.parts.${k}.w" inputmode="decimal" value="${esc(x.w||"")}"></label><span class="m" id="fp${k}">${fprev(x)}</span>`:`<label>Menge pro Stück<input data-b="pf.parts.${k}.qty" inputmode="decimal" value="${esc(x.qty)}"></label>`}<button data-a="rmpart" data-id="${k}" aria-label="Teil entfernen">✕</button></div>`).join("")}
+ <p class="m">Textilien ohne Größe wählen, die Größe kommt beim Auftrag. Bei Flex und Flock Höhe und Breite des Motivs in cm (Rolle ${S.cfg.roll_width_cm} cm, ${S.cfg.waste_pct} % Verschleiß).</p>
+ ${ferr("ep")}<button data-a="addpart">+ Teil</button> <button class="p" data-a="savep">Speichern</button> <button data-a="mc">Abbrechen</button>`};
+function openProd(){mo(pfHtml)}
+const plist=()=>{const q=(S.pq||"").toLowerCase();return `<div class="tw"><table><tr><th>Produkt</th><th>Teile</th><th></th></tr>${S.prods.filter(p=>!p.archived&&p.name.toLowerCase().includes(q)).sort((a,b)=>cmp(a.name,b.name)).map(p=>`<tr><td>${esc(p.name)}</td><td>${S.parts.filter(x=>x.product_id===p.id).map(partTxt).join("<br>")}</td>
+ <td class="act"><button data-a="editp" data-id="${p.id}" aria-label="Bearbeiten" title="Bearbeiten">✎</button> <button data-a="parch" data-id="${p.id}">Archivieren</button>${isAdmin()?` <button class="d" data-a="delp" data-id="${p.id}" aria-label="Löschen" title="Löschen">🗑</button>`:""}</td></tr>`).join("")}</table></div>`};
+function vProd(){return `<h2>Produkte</h2><div class="bar"><input data-b="pq" placeholder="Suchen …" value="${esc(S.pq||"")}"><button data-a="parc">Archiv</button><button class="p" data-a="newprod">+ Neues Produkt</button></div><div id="plist">${plist()}</div>`}
+/* Journal */
+function jt(){const f=S.jf,q=f.q.toLowerCase();
+ const L=S.mov.filter(m=>{const i=I(m.item_id),c=m.item_cat||(i&&i.cat)||"",d=new Date(m.ts).toLocaleDateString("sv-SE",{timeZone:"Europe/Berlin"});
+  return(!f.kind||m.kind===f.kind)&&(!f.cat||c===f.cat)&&(!f.from||d>=f.from)&&(!f.to||d<=f.to)&&((m.item_label||lab(i))+" "+(m.note||"")).toLowerCase().includes(q)});
+ return `<p class="m">${L.length} Einträge${S.mov.length>=500?" (es werden die letzten 500 geladen)":""}</p><div class="tw"><table><tr><th>Zeit</th><th>Art</th><th>Kategorie</th><th>Artikel</th><th>Änderung</th><th>Neu</th><th>Von</th><th>Notiz</th></tr>${L.map(m=>{const i=I(m.item_id);
+  return `<tr><td>${new Date(m.ts).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})}</td><td>${KIND[m.kind]||m.kind}</td><td>${esc(m.item_cat||(i&&i.cat)||"")}</td><td>${i?esc(lab(i)):esc((m.item_label||"")+" (gelöscht)")}</td><td>${Number(m.delta)>0?"+":""}${fmt(m.delta)}</td><td>${fmt(m.stock_after)}</td><td>${esc((S.profs[m.user_id]||{}).name||"")}</td><td>${esc(m.note||"")}</td></tr>`}).join("")}</table></div>`}
+function vLog(){const f=S.jf;return `<h2>Journal</h2><div class="bar"><input data-b="jf.q" placeholder="Suchen (Artikel, Notiz) …" value="${esc(f.q)}">
+ <select data-b="jf.kind"><option value="">Alle Arten</option>${Object.entries(KIND).map(([k,t])=>`<option value="${k}"${f.kind===k?" selected":""}>${t}</option>`).join("")}</select>
+ <select data-b="jf.cat"><option value="">Alle Kategorien</option>${CATS.map(c=>`<option${f.cat===c?" selected":""}>${c}</option>`).join("")}</select>
+ <label class="inl">von <input type="date" data-b="jf.from" value="${esc(f.from)}"></label><label class="inl">bis <input type="date" data-b="jf.to" value="${esc(f.to)}"></label><button data-a="jreset">Zurücksetzen</button></div><div id="jt">${jt()}</div>`}
+/* Archiv */
+function vArch(){const t=S.at,aj=S.jobs.filter(j=>j.archived_at||j.status==="storniert").length,ap=S.prods.filter(p=>p.archived),ai=S.items.filter(i=>!i.active);
+ let h=`<h2>Archiv</h2><div class="tabs">${[["jobs","Aufträge",aj],["prod","Produkte",ap.length],["items","Artikel",ai.length]].map(([k,n,c])=>`<button data-a="atab" data-id="${k}" class="${t===k?"on":""}">${n} <small>${c}</small></button>`).join("")}</div>`;
+ if(t==="jobs")h+=ajobs();
+ else if(t==="prod")h+=ap.length?`<div class="tw"><table><tr><th>Produkt</th><th></th></tr>${ap.map(p=>`<tr><td>${esc(p.name)}</td><td><button data-a="parest" data-id="${p.id}">Wiederherstellen</button></td></tr>`).join("")}</table></div>`:`<p class="m">Keine archivierten Produkte.</p>`;
+ else{const tn=[...new Set(ai.filter(i=>i.cat==="Textil").map(i=>i.name))].sort(cmp);
+  h+=ai.length?`${isAdmin()&&tn.length?`<p>Ganzes Textil wiederherstellen: ${tn.map(n=>`<button data-a="mrest" data-n="${esc(n)}">${esc(n)}</button>`).join(" ")}</p>`:""}<div class="tw"><table><tr><th>Name</th><th>Variante</th><th>Kategorie</th><th>Bestand</th><th></th></tr>${ai.sort((a,b)=>cmp(a.cat,b.cat)||cmp(a.name,b.name)||cmp(a.variant,b.variant)).map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.variant)}</td><td>${i.cat}</td><td>${fmt(i.stock)} ${i.unit}</td><td class="act">${isAdmin()?`<button data-a="restore" data-id="${i.id}">Wiederherstellen</button> <button class="d" data-a="delarc" data-id="${i.id}">Endgültig löschen</button>`:""}</td></tr>`).join("")}</table></div>`:`<p class="m">Keine archivierten Artikel.</p>`}
+ return h}
+/* Aktionen */
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.b;if(!k)return;
+ if(k==="o.pname"){const v=e.target.value.trim().toLowerCase(),p=S.prods.find(x=>!x.archived&&x.name.toLowerCase()===v);S.o.pid=p?p.id:""}
+ else if(k==="jq"){const t=$("#brd");if(t)t.innerHTML=brd()}else if(k==="pq"){const t=$("#plist");if(t)t.innerHTML=plist()}
+ else if(k==="wq"){const t=$("#wl");if(t)t.innerHTML=wl()}else if(k.startsWith("jf.")){const t=$("#jt");if(t)t.innerHTML=jt()}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=b.dataset.a,id=b.dataset.id,n=b.dataset.n,val=s=>{const el=$(s);return el?el.value:""};
+ const A={
+ lcat(){S.cat=id;draw()},
+ editm(){S.mn=n;mo(mHtml)},edita(){openItem(id)},
+ async mbook(){const v=val("#md"+id).trim();if(!/^[+-]?\d+$/.test(v)||+v===0)return fe("me","Bitte eine ganze Zahl ungleich 0 eintragen, z. B. 5 oder -2");
+  if(await rpci("adjust_stock",{p_item:id,p_delta:+v,p_note:null},"me","Gebucht"))redo()},
+ async msavemin(){const m=txM(S.mn);for(const i of m){const v=val("#mm"+i.id).trim();if(!/^\d+$/.test(v))return fe("me","Mindestbestand: bitte ganze Zahlen ab 0 eintragen ("+i.variant+")")}
+  for(const i of m){const{error}=await sb.rpc("admin_update_item",{p_item:i.id,p_min_stock:+val("#mm"+i.id).trim()});if(error)return fe("me",error.message)}
+  fe("me","");toast("Mindestbestände gespeichert");await load();redo()},
+ async march(){if(await rpci("archive_textile_model",{p_name:S.mn,p_archive:true},"me","Textil archiviert"))modal("")},
+ newpo(){S.po={cat:"",name:"",var:"",qty:"",sup:"",lines:[]};mo(poHtml)},
+ poadd(){const p=S.po,it=I(p.var);if(!it)return fe("pe","Bitte einen vorhandenen Artikel wählen (Name aus der Liste, dann Variante)");
+  const q=qn(it,p.qty);if(isNaN(q))return fe("pe",it.unit==="Stk"?"Bitte eine positive ganze Zahl eintragen":"Bitte eine Menge größer 0 eintragen");
+  p.lines.push({id:it.id,qty:q});p.qty="";p.name="";p.var="";redo()},
+ porm(){S.po.lines.splice(+id,1);redo()},
+ async podone(){const p=S.po;if(p.qty||p.name)return fe("pe","Bitte die Eingabe zuerst mit „+ Hinzufügen“ übernehmen");if(!p.lines.length)return fe("pe","Bitte mindestens einen Artikel mit Menge hinzufügen");
+  if(await rpci("place_order",{p_lines:p.lines.map(l=>({item_id:l.id,qty:l.qty})),p_supplier:p.sup.trim()||null,p_note:null},"pe","Als bestellt eingetragen"))modal("")},
+ arrive(){const x=S.pur.find(y=>y.id===id),i=I(x.item_id);mo(()=>`<h3>Angekommen?</h3><p><b>${esc(lab(i))}</b> – bestellt: ${fmt(x.qty)} ${i?i.unit:""}</p><label>Tatsächlich angekommene Menge<input id="aq" inputmode="decimal" value="${String(Number(x.qty)).replace(".",",")}"></label>${ferr("ae")}<p class="m">Erst jetzt wird die Menge im Lager eingebucht.</p><button class="p" data-a="arrok" data-id="${id}">Angekommen – einbuchen</button> <button data-a="mc">Abbrechen</button>`)},
+ async arrok(){const x=S.pur.find(y=>y.id===id),q=qn(I(x.item_id),val("#aq"));if(isNaN(q))return fe("ae",I(x.item_id)&&I(x.item_id).unit==="Stk"?"Bitte eine positive ganze Zahl eintragen":"Bitte eine Menge größer 0 eintragen");
+  if(await rpci("mark_arrived",{p_purchase:id,p_qty:q},"ae","Angekommen und eingebucht"))modal("")},
+ cancelpo(){ask("Bestellung stornieren? Im Lager ändert sich nichts.",()=>rpc("cancel_purchase",{p_purchase:id},"Bestellung storniert"))},
+ newo(){S.o={pid:"",pname:"",kunde:"",termin:"",qty:"1",sz:{}};mo(ordHtml)},
+ async obook(){const o=S.o,p=S.prods.find(x=>x.id===o.pid);let ok=1;const f=(i,m)=>{if(m)ok=0;fe(i,m)};
+  f("oe_p",p?"":"Bitte ein vorhandenes Produkt aus der Liste wählen");f("oe_k",o.kunde.trim()?"":"Bitte einen Kunden eintragen");
+  f("oe_t",!o.termin?"Bitte einen Abgabetermin eintragen":o.termin<today()?"Der Abgabetermin darf nicht in der Vergangenheit liegen":"");
+  const tex=p&&hasTex(p),q=p?(tex?SIZES.reduce((s,z)=>s+n0(o.sz[z]),0):n0(o.qty)):0;
+  if(p){const bad=tex&&Object.values(o.sz).some(v=>String(v).trim()&&!/^\d+$/.test(String(v).trim()));
+   f("oe_q",bad?"Größen bitte nur als ganze Zahlen eintragen":!q?(tex?"Bitte bei mindestens einer Größe eine Stückzahl eintragen":"Bitte eine positive ganze Zahl eintragen, z. B. 5"):"")}
+  f("oe_m",p&&q&&(/class="r"/.test(chk().h)||/gibt es nicht/.test(chk().h))?"Es fehlt Material. Bitte Wareneingang prüfen oder die Menge senken.":"");
+  if(!ok)return;const sz=tex?SIZES.filter(z=>n0(o.sz[z])>0).map(z=>({size:z,qty:n0(o.sz[z])})):null;
+  if(await rpci("book_order",{p_product:p.id,p_qty:q,p_customer:o.kunde.trim(),p_due:o.termin,p_sizes:sz},"oe_m","Auftrag angelegt, Material abgebucht")){S.o={pid:"",pname:"",kunde:"",termin:"",qty:"1",sz:{}};modal("")}},
+ jarch(){return rpc("archive_job",{p_job:id,p_archive:true},"Auftrag archiviert")},async jrest(){if(await rpc("archive_job",{p_job:id,p_archive:false},"Wiederhergestellt"))redo()},
+ jarc(){S.aq="";S.ak="jobs";mo(()=>`<h3>Archivierte Aufträge</h3>${asearch()}<div id="alist">${ajobs(S.aq)}</div><button data-a="mc">Schließen</button>`)},
+ newprod(){S.pf={id:null,name:"",parts:[{item:"",qty:"1"}]};openProd()},
+ parch(){ask("Produkt archivieren? Es kann danach nicht mehr gebucht werden, bleibt aber im Archiv.",()=>rpc("archive_product",{p_id:id,p_archive:true},"Produkt archiviert"))},
+ async parest(){if(await rpc("archive_product",{p_id:id,p_archive:false},"Wiederhergestellt"))redo()},
+ mrest(){return rpc("archive_textile_model",{p_name:n,p_archive:false},"Textil wiederhergestellt")},
+ atab(){S.at=id;draw()},jreset(){S.jf={kind:"",cat:"",q:"",from:"",to:""};draw()}};
+ if(A[a])await A[a]()});
+</script>
+<script>
+/* ===== V6.1 ===== */
+const whole=v=>/^\d+$/.test(String(v).trim());
+const swhole=v=>/^[+-]?\d+$/.test(String(v).trim());
+const asearch=()=>`<input data-b="aq" placeholder="Suchen …" value="${esc(S.aq||"")}">`;
+const aprods=q=>{q=(q||"").toLowerCase();const L=S.prods.filter(p=>p.archived&&p.name.toLowerCase().includes(q));
+ return L.length?`<div class="tw"><table><tr><th>Produkt</th><th>Teile</th><th></th></tr>${L.map(p=>`<tr><td>${esc(p.name)}</td><td>${S.parts.filter(x=>x.product_id===p.id).map(partTxt).join("<br>")}</td><td><button data-a="parest" data-id="${p.id}">Wiederherstellen</button></td></tr>`).join("")}</table></div>`:`<p class="m">Keine archivierten Produkte gefunden.</p>`};
+const apur=q=>{q=(q||"").toLowerCase();const L=S.pur.filter(x=>(x.archived_at||x.status==="storniert")&&((x.item_label||"")+" "+(x.supplier||"")).toLowerCase().includes(q));
+ return L.length?`<div class="tw"><table><tr><th>Datum</th><th>Name</th><th>Menge</th><th>Lieferant</th><th>Status</th><th></th></tr>${L.map(x=>{const i=I(x.item_id);
+  return `<tr><td>${dt(x.arrived_at||x.ordered_at)}</td><td>${esc(i?lab(i):x.item_label||"")}</td><td>${fmt(x.received_qty||x.qty)} ${i?i.unit:""}</td><td>${esc(x.supplier||"")}</td><td>${x.status==="storniert"?"Storniert":"Angekommen"}</td><td>${x.archived_at?`<button data-a="pu_rest" data-id="${x.id}">Wiederherstellen</button>`:""}</td></tr>`}).join("")}</table></div>`:`<p class="m">Keine archivierten Bestellungen gefunden.</p>`};
+const aitems=q=>{q=(q||"").toLowerCase();const ai=S.items.filter(i=>!i.active&&(lab(i)+" "+i.cat).toLowerCase().includes(q)),
+ tn=[...new Set(S.items.filter(i=>!i.active&&i.cat==="Textil").map(i=>i.name))].filter(n=>n.toLowerCase().includes(q)).sort(cmp);
+ return (isAdmin()&&tn.length?`<p>Ganzes Textil wiederherstellen: ${tn.map(n=>`<button data-a="mrest" data-n="${esc(n)}">${esc(n)}</button>`).join(" ")}</p>`:"")+(ai.length?`<div class="tw"><table><tr><th>Name</th><th>Variante</th><th>Kategorie</th><th>Bestand</th><th></th></tr>${ai.sort((a,b)=>cmp(a.cat,b.cat)||cmp(a.name,b.name)||cmp(a.variant,b.variant)).map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.variant)}</td><td>${i.cat}</td><td>${fmt(i.stock)} ${i.unit}</td><td class="act">${isAdmin()?`<button data-a="restore" data-id="${i.id}">Wiederherstellen</button> <button class="d" data-a="delarc" data-id="${i.id}">Endgültig löschen</button>`:""}</td></tr>`).join("")}</table></div>`:`<p class="m">Keine archivierten Artikel gefunden.</p>`)};
+const arcBody=k=>{const q=S.aq||"";return k==="jobs"?ajobs(q):k==="prod"?aprods(q):k==="pur"?apur(q):aitems(q)};
+function vArch(){const t=S.at;S.ak=t;
+ const c={jobs:S.jobs.filter(j=>j.archived_at||j.status==="storniert").length,prod:S.prods.filter(p=>p.archived).length,pur:S.pur.filter(x=>x.archived_at||x.status==="storniert").length,items:S.items.filter(i=>!i.active).length};
+ return `<h2>Archiv</h2><div class="bar">${asearch()}</div><div class="tabs">${[["jobs","Aufträge"],["prod","Produkte"],["pur","Bestellungen"],["items","Artikel"]].map(([k,n])=>`<button data-a="atab" data-id="${k}" class="${t===k?"on":""}">${n} <small>${c[k]}</small></button>`).join("")}</div><div id="alist">${arcBody(t)}</div>`}
+document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.b==="aq"){const t=$("#alist");if(t)t.innerHTML=arcBody(S.ak)}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=b.dataset.a,id=b.dataset.id;
+ const A={
+ parc(){S.aq="";S.ak="prod";mo(()=>`<h3>Archivierte Produkte</h3>${asearch()}<div id="alist">${aprods(S.aq)}</div><button data-a="mc">Schließen</button>`)},
+ puarc(){S.aq="";S.ak="pur";mo(()=>`<h3>Archivierte Bestellungen</h3>${asearch()}<div id="alist">${apur(S.aq)}</div><button data-a="mc">Schließen</button>`)},
+ pu_arch(){return rpc("archive_purchase",{p_purchase:id,p_archive:true},"Bestellung archiviert")},
+ async pu_rest(){if(await rpc("archive_purchase",{p_purchase:id,p_archive:false},"Wiederhergestellt"))redo()}};
+ if(A[a])await A[a]()});
+</script>
+<script>
+/* ===== V8: Reserviert + Excel-Export ===== */
+const resQty=id=>(S.res||[]).filter(r=>r.item_id===id).reduce((a,r)=>a-Number(r.delta),0);
+function resTbl(){const q=S.q.toLowerCase(),J=S.jobs.filter(j=>j.status==="neu").sort((a,b)=>String(a.due_date||"").localeCompare(String(b.due_date||"")));
+ const rows=J.flatMap(j=>(S.res||[]).filter(r=>r.job_id===j.id).map(r=>({j,i:I(r.item_id),n:-Number(r.delta)}))).filter(x=>(lab(x.i)+" "+x.j.customer+" "+x.j.product_name).toLowerCase().includes(q));
+ return rows.length?`<div class="tw"><table><tr><th>Auftrag (Kunde)</th><th>Produkt</th><th>Termin</th><th>Artikel</th><th>Reserviert</th></tr>${rows.map(x=>`<tr><td><b>${esc(x.j.customer)}</b></td><td>${x.j.qty}× ${esc(x.j.product_name)}</td><td>${dfmt(x.j.due_date)}</td><td>${esc(lab(x.i))}</td><td>${fmt(x.n)} ${x.i?x.i.unit:""}</td></tr>`).join("")}</table></div>`:`<p class="m">Nichts reserviert.</p>`}
+function buildWb(X,D,now){const wb=new X.Workbook(),BL="FF1F3A5F";
+ const fill=c=>({type:"pattern",pattern:"solid",fgColor:{argb:c}}),line={style:"thin",color:{argb:"FFD8DEE8"}};
+ const day=d=>d?new Date(String(d).slice(0,10)+"T00:00:00Z"):null;
+ const sheet=(name,title,widths)=>{const ws=wb.addWorksheet(name,{pageSetup:{paperSize:9,orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0},views:[{showGridLines:false}]});
+  widths.forEach((w,i)=>ws.getColumn(i+1).width=w);ws.addRow([title]).font={name:"Arial",size:16,bold:true,color:{argb:BL}};
+  ws.addRow(["Stand: "+now.toLocaleString("de-DE",{timeZone:"Europe/Berlin",dateStyle:"medium",timeStyle:"short"})]).font={name:"Arial",size:9,color:{argb:"FF667085"}};return ws};
+ const paint=(ws,vals,n,o={})=>{const r=ws.addRow(vals);for(let c=1;c<=n;c++){const x=r.getCell(c);x.font={name:"Arial",size:10,bold:!!o.bold,color:{argb:o.color||"FF1C2430"}};x.border={bottom:line};x.alignment={vertical:"middle",wrapText:true};if(o.bg)x.fill=fill(o.bg);if(x.value instanceof Date)x.numFmt="dd.mm.yyyy"}return r};
+ const head=(ws,h)=>paint(ws,h,h.length,{bold:true,color:"FFFFFFFF",bg:BL});
+ const group=(ws,t,n)=>{ws.addRow([]);paint(ws,[t],n,{bold:true,bg:"FFDCE6F2"})};
+ const item=id=>D.items.find(i=>i.id===id);
+ const ordered=id=>D.pur.filter(p=>p.status==="bestellt"&&p.item_id===id).reduce((a,p)=>a+Number(p.qty),0);
+ const sorted=D.items.filter(i=>i.active).sort((a,b)=>D.cats.indexOf(a.cat)-D.cats.indexOf(b.cat)||a.name.localeCompare(b.name,"de")||D.sizes.indexOf(a.variant)-D.sizes.indexOf(b.variant)||a.variant.localeCompare(b.variant,"de"));
+ let ws=sheet("Lagerbestand","Gesamtlagerbestand",[36,16,11,12,11,9,10,16]);
+ for(const c of D.cats){const L=sorted.filter(i=>i.cat===c);if(!L.length)continue;group(ws,c,8);head(ws,["Name","Variante","Frei","Reserviert","Gesamt","Einheit","Mindest","Status"]);
+  for(const i of L){const s=Number(i.stock),m=Number(i.min_stock),res=D.res(i.id),n=ws.rowCount+1;
+   const r=paint(ws,[i.name,i.variant,s,res,{formula:`C${n}+D${n}`,result:s+res},i.unit,m,s<=0?"Leer":s<=m?"Nachbestellen":"OK"],8);r.getCell(8).fill=fill(s<=0?"FFFDE4E4":s<=m?"FFFFF1CF":"FFE2F5E6")}}
+ ws=sheet("Bestellen","Bestellübersicht",[36,16,14,12,14,18,14]);
+ group(ws,"Muss bestellt werden (am oder unter Mindestbestand)",7);head(ws,["Name","Variante","Kategorie","Frei","Mindest","Schon bestellt","Einheit"]);
+ const low=sorted.filter(i=>Number(i.min_stock)>0&&Number(i.stock)<=Number(i.min_stock));
+ low.forEach(i=>paint(ws,[i.name,i.variant,i.cat,Number(i.stock),Number(i.min_stock),ordered(i.id),i.unit],7,{bg:ordered(i.id)?undefined:"FFFFF1CF"}));if(!low.length)paint(ws,["Nichts nachzubestellen"],7);
+ group(ws,"Schon bestellt – unterwegs",7);head(ws,["Name","Variante","Kategorie","Menge","Bestellt am","Lieferant","Einheit"]);
+ const open=D.pur.filter(p=>p.status==="bestellt");open.forEach(p=>{const i=item(p.item_id)||{};paint(ws,[i.name||p.item_label,i.variant,i.cat||p.item_cat,Number(p.qty),day(p.ordered_at),p.supplier,i.unit],7)});if(!open.length)paint(ws,["Keine offenen Bestellungen"],7);
+ ws=sheet("Aufträge","Aufträge nach Abgabetermin",[15,26,32,8,28,16]);ws.addRow([]);head(ws,["Abgabetermin","Kunde","Produkt","Stück","Größen","Status"]);
+ const ST={neu:"Neu",prod:"In Produktion",fertig:"Fertig",geliefert:"Geliefert"},today=now.toLocaleDateString("sv-SE",{timeZone:"Europe/Berlin"});
+ D.jobs.filter(j=>j.status!=="storniert").sort((a,b)=>String(a.due_date||"9").localeCompare(String(b.due_date||"9"))).forEach(j=>{const late=j.status!=="geliefert"&&j.due_date&&j.due_date<today;
+  paint(ws,[day(j.due_date),j.customer,j.product_name,j.qty,(j.sizes||[]).map(s=>s.size+" × "+s.qty).join(", "),ST[j.status]+(late?" – überfällig":"")],6,{bg:late?"FFFDE4E4":undefined})});
+ const qn=Math.floor(now.getMonth()/3)+1;
+ ws=sheet(`Journal Q${qn} ${now.getFullYear()}`,`Journal Q${qn} ${now.getFullYear()}`,[17,17,34,11,11,12,36]);ws.addRow([]);head(ws,["Zeit","Art","Artikel","Änderung","Neu","Von","Notiz"]);ws.views=[{state:"frozen",ySplit:4,showGridLines:false}];
+ D.mov.forEach(m=>paint(ws,[new Date(m.ts).toLocaleString("de-DE",{timeZone:"Europe/Berlin",dateStyle:"short",timeStyle:"short"}),D.kind[m.kind]||m.kind,m.item_label,Number(m.delta),Number(m.stock_after),(D.profs[m.user_id]||{}).name,m.note],7));
+ return wb}
+const fileName=now=>"Warenwirtschaft-TM-"+now.toLocaleString("sv-SE",{timeZone:"Europe/Berlin"}).slice(0,16).replace(/[ :]/g,"-")+".xlsx";
+/* ===== Ende Export ===== */
+function vSave(){return `<h2>Speichern</h2><div class="box"><p>Excel-Datei mit Lagerbestand, Bestellübersicht, Aufträgen und Journal des laufenden Quartals.</p><button class="p" data-a="xlsx">Excel herunterladen</button></div>`}
+document.addEventListener("click",async e=>{const b=e.target.closest('[data-a="xlsx"]');if(!b||b.disabled)return;b.disabled=true;
+ try{await load();const now=new Date(),from=new Date(now.getFullYear(),Math.floor(now.getMonth()/3)*3,1).toISOString(),mov=[];
+  for(let a=0;;a+=1000){const{data,error}=await sb.from("stock_movements").select("*").gte("ts",from).order("ts",{ascending:false}).order("id",{ascending:false}).range(a,a+999);if(error)throw error;mov.push(...data);if(data.length<1000)break}
+  const wb=buildWb(ExcelJS,{items:S.items,pur:S.pur,jobs:S.jobs,profs:S.profs,mov,res:resQty,cats:CATS,sizes:SIZES,kind:KIND},now);
+  const u=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()])),l=document.createElement("a");l.href=u;l.download=fileName(now);l.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast("Excel erstellt")}
+ catch(x){toast("Export fehlgeschlagen: "+x.message,1)}b.disabled=false});
+
+/* ===== V9: Zwei-Faktor-Anmeldung ===== */
+try{if(window.top!==window.self)document.documentElement.innerHTML=""}catch(e){document.documentElement.innerHTML=""}
+async function gate(){
+ const{data:a,error}=await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(error){toast("Anmeldung konnte nicht geprüft werden",1);return}
+ if(a.currentLevel==="aal2"){S.mfa="ok";await load();sub();return}
+ S.enr=null;
+ if(a.nextLevel==="aal2")S.mfa="verify";
+ else{const{data:fl}=await sb.auth.mfa.listFactors();
+  for(const f of (fl&&fl.all||[]).filter(f=>f.status!=="verified"))await sb.auth.mfa.unenroll({factorId:f.id});
+  const{data,error:e}=await sb.auth.mfa.enroll({factorType:"totp",friendlyName:"Authenticator "+Date.now()});
+  if(e){toast("Einrichtung fehlgeschlagen",1);return}
+  S.enr={id:data.id,qr:data.totp.qr_code,secret:data.totp.secret};S.mfa="enroll"}
+ draw()}
+function mfaBox(){const en=S.mfa==="enroll"&&S.enr;
+ return `<div class="login box"><h2>Zwei-Faktor-Anmeldung</h2>${en?`<p>Einmalig einrichten: Authenticator-App öffnen (z. B. Google Authenticator), QR-Code scannen und den 6-stelligen Code eingeben.</p><img src="${S.enr.qr}" alt="QR-Code" width="180" height="180" style="background:#fff;padding:6px"><p class="m">Oder Schlüssel von Hand eingeben:<br><code>${esc(S.enr.secret)}</code></p>`:`<p>Bitte den 6-stelligen Code aus der Authenticator-App eingeben.</p>`}<form id="mf"><input id="mc" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="6-stelliger Code" required><button class="p">Bestätigen</button></form><p><button data-a="out">Abbrechen</button></p></div>`}
+document.addEventListener("submit",async e=>{if(e.target.id!=="mf")return;e.preventDefault();
+ try{let id=S.enr&&S.enr.id;if(!id){const{data}=await sb.auth.mfa.listFactors();id=data&&data.totp&&data.totp[0]&&data.totp[0].id}
+  if(!id)return toast("Kein Zwei-Faktor-Gerät gefunden",1);
+  const{error}=await sb.auth.mfa.challengeAndVerify({factorId:id,code:$("#mc").value.trim()});
+  if(error)return toast("Code falsch oder abgelaufen",1);await gate()}catch(x){toast("Bestätigung fehlgeschlagen",1)}});
+</script></body></html>
